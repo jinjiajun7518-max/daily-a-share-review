@@ -1,0 +1,36 @@
+name: 核心股复权日K回补
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/backfill_core_bars.py'
+      - '.github/workflows/backfill-core-bars.yml'
+permissions:
+  contents: write
+concurrency:
+  group: core-bars-backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install historical data dependencies
+        run: pip install 'akshare>=1.17,<2' 'pandas>=2,<3'
+      - name: Verify stock series
+        run: python scripts/backfill_core_bars.py
+      - name: Publish verified series
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reviews/2026-11-27-core-bars.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: verified Nov27 core daily OHLC series"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
