@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A股周期推演 · 历史复盘研究</title><style>
 :root{color-scheme:dark}body{background:#08131f;color:#eaf2fb;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px;margin:auto;padding:24px 16px}a{color:#8bd0ff}.muted{color:#9db0c5}.panel{background:#13243a;border:1px solid #30455e;border-radius:14px;padding:17px;margin:14px 0}.lead{border-left:3px solid #5abfc4}.warn{background:#29251e;border-color:#765d39}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.mini{background:#1a3047;border-radius:9px;padding:12px}.num{font-size:24px;font-weight:700}.up{color:#fa849b}.pos{color:#61d0c2}h1{font-size:26px;margin-bottom:2px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px}.small{font-size:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}td,th{border-bottom:1px solid #35475f;text-align:left;padding:9px 10px}th{color:#a8bdd2}select{background:#233952;color:white;border:1px solid #53718f;border-radius:8px;padding:9px}.bars{display:flex;flex-direction:column;gap:9px}.barrow{display:grid;grid-template-columns:110px 1fr 86px;gap:9px;align-items:center}.track{background:#26384e;height:17px;border-radius:4px;overflow:hidden}.fill{height:100%;background:#6cc7cf;border-radius:4px}.smallnote{font-size:12px;color:#aabbd0}ul{padding-left:22px}li{margin-bottom:7px}.label{padding:3px 8px;border:1px solid #4b6078;border-radius:22px;font-size:12px}.road{display:flex;flex-wrap:wrap;gap:8px}.road .mini{min-width:125px;flex:1}.source{font-size:12px}.figure{text-align:right;font-variant-numeric:tabular-nums}
+.sectorTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sectorTabs button{border:1px solid #4a627c;background:#1d344c;color:#dbeaff;border-radius:8px;padding:9px 12px;cursor:pointer}.sectorTabs button.active{background:#19606c;border-color:#7fd2da}.filterLine{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filterLine input,.filterLine select{background:#1d344c;border:1px solid #4a627c;color:#fff;border-radius:8px;padding:9px}.filterLine input{min-width:220px;flex:1}.subpanel{padding:11px;border:1px solid #3b5870;border-radius:10px;margin:10px 0}.count{font-size:12px;color:#a6c2d3}.dataPending{color:#d8b68f}
 </style></head><body>
 <p><a href="./">← 返回每日复盘首页</a></p><h1>周期研究与逻辑验证</h1><p class="muted">不是普通行情摘录：把事实、研究判断、反证条件放在一张复盘工作台中。</p>
 <div class="panel"><label for="day">研究交易日：</label> <select id="day"><option value="2026-11-27">2026-11-27 · 全市场普涨反攻</option></select>　<span class="label">历史资料，不等同自动采集行情</span></div>
@@ -25,17 +26,46 @@ html+=panel("02｜417只涨停的结构比417这个数字重要",
 const themes=r.thematicPartition;
 html+=panel("03｜题材资金扩散：先看集中度，再研究持续性",
 "<p>韭研公社人工独占分类中，半导体、机器人、国产算力、算力硬件共336只，占417只涨停的<b>"+fmtPct(z.top4Pct)+"</b>。这意味着当日涨停广度主要集中在科技产业链，但不等于每个方向都能走成独立周期。</p><div class='bars'>"+themes.rows.map(x=>bar(x.name,x.count,106,"只")).join("")+"</div><p class='smallnote'>分类来源："+esc(themes.source)+"。不与Agu多概念标签合并计算。</p>");
-html+=panel("04｜老周期与新周期：核心资产必须分开",
+html+=panel("04｜点击细分方向查看个股",
+  '<p class="muted">下列为题材雷达11月27日公开记录中已整理的<b>细分股票样本</b>，不是各大板块全部股票。其分类可以多标签，与上方韭研公社独占分类不可直接相加；不会凭空填充剩余数量。</p><div id="subtopicStatus" class="count">正在加载细分名单…</div><div id="subtopicExplorer"></div>');
+html+=panel("05｜老周期与新周期：核心资产必须分开",
 tbl(["股票","研究身份","11月27日涨幅","需要验证的因果关系"],
 r.cycleAssets.map(x=>["<b>"+esc(x.name)+"</b> <small class='muted'>"+esc(x.code)+"</small>",esc(x.role),fmtPct(x.pct),esc(x.detail)]))+
 "<p class='smallnote'>这里的角色来自我们的周期研究工作底稿，不是由11月27日单天的涨停名单自动判定。未取得统一日K的数据留空。</p>");
-html+=panel("05｜三种相互竞争的解释：不靠感觉下结论",
+html+=panel("06｜三种相互竞争的解释：不靠感觉下结论",
 r.hypotheses.map((x,i)=>'<div class="mini" style="margin:9px 0"><h3>'+(i+1)+". "+esc(x.name)+' <span class="label">'+esc(x.status)+'</span></h3><p><b>已有证据：</b>'+esc(x.evidence)+'</p><p><b>不能下结论的原因：</b>'+esc(x.whyNot)+'</p><p><b>下一交易日反证：</b>'+esc(x.next)+'</p></div>').join(""));
-html+=panel("06｜研究结论与真正的下一步",
+html+=panel("07｜研究结论与真正的下一步",
 "<p><b>当前更符合：</b>11月20日极端退潮之后的强修复与大范围扩散；“新周期已经成立”尚待11月30日持续性验证。</p>"+ul(d.next_session_checks)+"<p><b>量化资金视角：</b>同时段多主题快速上涨与程序化交易相容，但没有订单数据就无法确认量化主导。两者必须分开。</p>","lead");
 html+=panel("数据边界与来源",
 "<b>还缺少：</b>"+ul(r.researchGaps)+"<b>原始资料：</b><ul>"+[...(r.allSources||[]),...(d.sources||[])].map(x=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.label)+'</a></li>').join("")+"</ul><p class='smallnote'>"+esc(r.referencesStatus||"")+"</p>","warn");
-$("app").innerHTML=html;
+$("app").innerHTML=html; loadSubtopics(date);
 }catch(e){$("app").innerHTML=panel("研究资料读取失败",esc(e.message),"warn")}}
+
+let topicState={data:null,selected:"",search:"",sort:"time"};
+async function loadSubtopics(date){
+const status=$("subtopicStatus"),root=$("subtopicExplorer");
+if(!status||!root)return;
+try{
+ const res=await fetch("reviews/"+date+"-subtopics.json?v="+Date.now(),{cache:"no-store"});
+ if(!res.ok)throw Error("HTTP "+res.status);
+ const d=await res.json();topicState={data:d,selected:d.groups?.[0]?.name||"",search:"",sort:"time"};
+ status.textContent="共整理"+(d.groups||[]).reduce((n,g)=>n+g.items.length,0)+"条细分股票归类记录，覆盖"+(d.groups||[]).length+"个方向；来源未提供代码及连板完整字段，均保留缺失。";
+ renderSubtopics();
+}catch(e){status.textContent="当前细分名单暂无可核实来源："+e.message;root.innerHTML="";}
+}
+function renderSubtopics(){
+const root=$("subtopicExplorer"),state=topicState,d=state.data;if(!root||!d)return;
+const tabs='<div class="sectorTabs">'+d.groups.map(g=>'<button type="button" class="'+(g.name===state.selected?"active":"")+'" data-theme="'+esc(g.name)+'">'+esc(g.name)+' <span class="count">'+g.items.length+'条</span></button>').join("")+'</div>';
+const grp=d.groups.find(g=>g.name===state.selected);let rows=(grp?.items||[]).filter(x=>(x.name+" "+(x.code||"")).includes(state.search));
+if(state.sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name,"zh-CN"));
+if(state.sort==="time")rows.sort((a,b)=>(a.listed_time||"99:99").localeCompare(b.listed_time||"99:99"));
+const toolbar='<div class="filterLine"><input id="stockFilter" placeholder="在本细分方向搜索股票名称/代码" value="'+esc(state.search)+'"/><select id="stockSort"><option value="time" '+(state.sort==="time"?"selected":"")+'>按来源所列时间</option><option value="name" '+(state.sort==="name"?"selected":"")+'>按名称</option></select></div>';
+const tblHtml=tbl(["股票名称","代码","来源所列时间","连板高度","开板次数"],rows.map(x=>["<b>"+esc(x.name)+"</b>",x.code?esc(x.code):'<span class="dataPending">待核验</span>',esc(x.listed_time||"—"),x.board??'<span class="dataPending">待核验</span>',x.breaks??'<span class="dataPending">待核验</span>']));
+root.innerHTML=tabs+toolbar+'<p class="smallnote"><b>'+esc(state.selected)+'</b>：当前展示 '+rows.length+' 条可追溯样本。该页面时间来自题材雷达标注，未独立校对首次封板时间；不代表本方向完整涨停总数。<a href="'+esc(d.source_url)+'" rel="noopener" target="_blank">查看来源</a></p>'+tblHtml;
+root.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{state.selected=b.dataset.theme;state.search="";renderSubtopics()});
+const input=$("stockFilter"),select=$("stockSort");
+input.addEventListener("input",()=>{const cursor=input.selectionStart;state.search=input.value;renderSubtopics();const next=$("stockFilter");next.focus();next.setSelectionRange(cursor,cursor)});
+select.addEventListener("change",()=>{state.sort=select.value;renderSubtopics()});
+}
 $("day").addEventListener("change",render);render();
 </script></body></html>
