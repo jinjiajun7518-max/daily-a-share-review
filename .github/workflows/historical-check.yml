@@ -1,0 +1,31 @@
+name: V5.5 历史完整股池校验
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/history.html'
+      - 'docs/reviews/2026-11-27-limit-pool.json'
+      - 'tests/check_historical_page.py'
+      - '.github/workflows/historical-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate stock completeness and drilldown linkage
+        run: python tests/check_historical_page.py
+      - name: Validate inline JS syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          text=Path("docs/history.html").read_text(encoding="utf-8")
+          scripts=re.findall(r"<script>([\s\S]*?)</script>",text)
+          assert len(scripts)==1
+          Path("/tmp/history-script.js").write_text(scripts[0],encoding="utf-8")
+          PY
+          node --check /tmp/history-script.js
