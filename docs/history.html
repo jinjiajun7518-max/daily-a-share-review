@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A股周期推演 · 历史复盘研究</title><style>
 :root{color-scheme:dark}body{background:#08131f;color:#eaf2fb;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1180px;margin:auto;padding:24px 16px}a{color:#8bd0ff}.muted{color:#9db0c5}.panel{background:#13243a;border:1px solid #30455e;border-radius:14px;padding:17px;margin:14px 0}.lead{border-left:3px solid #5abfc4}.warn{background:#29251e;border-color:#765d39}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.mini{background:#1a3047;border-radius:9px;padding:12px}.num{font-size:24px;font-weight:700}.up{color:#fa849b}.pos{color:#61d0c2}h1{font-size:26px;margin-bottom:2px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px}.small{font-size:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}td,th{border-bottom:1px solid #35475f;text-align:left;padding:9px 10px}th{color:#a8bdd2}select{background:#233952;color:white;border:1px solid #53718f;border-radius:8px;padding:9px}.bars{display:flex;flex-direction:column;gap:9px}.barrow{display:grid;grid-template-columns:110px 1fr 86px;gap:9px;align-items:center}.track{background:#26384e;height:17px;border-radius:4px;overflow:hidden}.fill{height:100%;background:#6cc7cf;border-radius:4px}.smallnote{font-size:12px;color:#aabbd0}ul{padding-left:22px}li{margin-bottom:7px}.label{padding:3px 8px;border:1px solid #4b6078;border-radius:22px;font-size:12px}.road{display:flex;flex-wrap:wrap;gap:8px}.road .mini{min-width:125px;flex:1}.source{font-size:12px}.figure{text-align:right;font-variant-numeric:tabular-nums}
 .sectorTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sectorTabs button{border:1px solid #4a627c;background:#1d344c;color:#dbeaff;border-radius:8px;padding:9px 12px;cursor:pointer}.sectorTabs button.active{background:#19606c;border-color:#7fd2da}.filterLine{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filterLine input,.filterLine select{background:#1d344c;border:1px solid #4a627c;color:#fff;border-radius:8px;padding:9px}.filterLine input{min-width:220px;flex:1}.subpanel{padding:11px;border:1px solid #3b5870;border-radius:10px;margin:10px 0}.count{font-size:12px;color:#a6c2d3}.dataPending{color:#d8b68f}
+.completeTable tr:hover{background:#203a50}.completeTable th{position:sticky;top:0;background:#173048;z-index:1}.topicControls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.topicControls button{cursor:pointer;border:1px solid #47718d;border-radius:7px;background:#1c3955;color:white;padding:8px 10px}.topicControls button.on{background:#12646e;border-color:#68ced3}.viewControls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.viewControls input,.viewControls select{background:#172e46;color:white;border:1px solid #486783;padding:10px;border-radius:7px}.viewControls input{flex:1;min-width:200px}.stageTag{color:#eac78f}.stockIdentity{display:block;color:#f6d59b;font-size:11px}.notice{color:#d7a982}
 </style></head><body>
 <p><a href="./">← 返回每日复盘首页</a></p><h1>周期研究与逻辑验证</h1><p class="muted">不是普通行情摘录：把事实、研究判断、反证条件放在一张复盘工作台中。</p>
 <div class="panel"><label for="day">研究交易日：</label> <select id="day"><option value="2026-11-27">2026-11-27 · 全市场普涨反攻</option></select>　<span class="label">历史资料，不等同自动采集行情</span></div>
@@ -26,7 +27,9 @@ html+=panel("02｜417只涨停的结构比417这个数字重要",
 const themes=r.thematicPartition;
 html+=panel("03｜题材资金扩散：先看集中度，再研究持续性",
 "<p>韭研公社人工独占分类中，半导体、机器人、国产算力、算力硬件共336只，占417只涨停的<b>"+fmtPct(z.top4Pct)+"</b>。这意味着当日涨停广度主要集中在科技产业链，但不等于每个方向都能走成独立周期。</p><div class='bars'>"+themes.rows.map(x=>bar(x.name,x.count,106,"只")).join("")+"</div><p class='smallnote'>分类来源："+esc(themes.source)+"。不与Agu多概念标签合并计算。</p>");
-html+=panel("04｜点击细分方向查看个股",
+html+=panel("04｜完整417只涨停底表 · 点击细分题材",
+  '<p>以东方财富 <b>2026-11-27</b> 历史涨停池为基础，展示完整个股名单，并与来源明确的11个细分主题样本匹配。支持行业、题材、核心股和未归类筛选。</p><div id="limitPoolState" class="smallnote">正在读取417只历史股票...</div><div id="limitPoolExplorer"></div>');
+html+=panel("补充｜原始细分标签对照",
   '<p class="muted">下列为题材雷达11月27日公开记录中已整理的<b>细分股票样本</b>，不是各大板块全部股票。其分类可以多标签，与上方韭研公社独占分类不可直接相加；不会凭空填充剩余数量。</p><div id="subtopicStatus" class="count">正在加载细分名单…</div><div id="subtopicExplorer"></div>');
 html+=panel("05｜老周期与新周期：核心资产必须分开",
 tbl(["股票","研究身份","11月27日涨幅","需要验证的因果关系"],
@@ -38,8 +41,72 @@ html+=panel("07｜研究结论与真正的下一步",
 "<p><b>当前更符合：</b>11月20日极端退潮之后的强修复与大范围扩散；“新周期已经成立”尚待11月30日持续性验证。</p>"+ul(d.next_session_checks)+"<p><b>量化资金视角：</b>同时段多主题快速上涨与程序化交易相容，但没有订单数据就无法确认量化主导。两者必须分开。</p>","lead");
 html+=panel("数据边界与来源",
 "<b>还缺少：</b>"+ul(r.researchGaps)+"<b>原始资料：</b><ul>"+[...(r.allSources||[]),...(d.sources||[])].map(x=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.label)+'</a></li>').join("")+"</ul><p class='smallnote'>"+esc(r.referencesStatus||"")+"</p>","warn");
-$("app").innerHTML=html; loadSubtopics(date);
+$("app").innerHTML=html; loadSubtopics(date); loadLimitPool(date);
 }catch(e){$("app").innerHTML=panel("研究资料读取失败",esc(e.message),"warn")}}
+
+
+let lpState={data:null,kind:"all",search:"",sort:"time",industry:"all",limit:500};
+async function loadLimitPool(day){
+ const info=$("limitPoolState"),root=$("limitPoolExplorer");
+ if(!info||!root)return;
+ try{
+  const response=await fetch("reviews/"+day+"-limit-pool.json?v="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  const d=await response.json();
+  if(d.trade_date!==day||!d.date_verified||!Array.isArray(d.stocks)||d.verified_count!==d.stocks.length||d.provider_total!==d.stocks.length){
+    throw Error("历史涨停股票池日期/总数校验未通过");
+  }
+  lpState={data:d,kind:"all",search:"",sort:"time",industry:"all",limit:500};
+  info.innerHTML="<b>日期 "+esc(d.trade_date)+" · 完整涨停股票 "+f(d.verified_count)+"只</b>｜其中 <b>"+f(d.matched_stocks)+"只</b>有细分标签，<b>"+f(d.unmatched_stocks)+"只</b>暂未匹配细分主题。<span class='notice'>未匹配≠没有题材；不等于上一栏的12类题材统计。</span>";
+  showLimitPool();
+ }catch(e){info.textContent="全量股池暂不可用："+e.message;root.innerHTML="";}
+}
+function showLimitPool(){
+ const root=$("limitPoolExplorer"),v=lpState,d=v.data;if(!root||!d)return;
+ const groups=Object.entries(d.topic_stats);
+ const options=[["all","全部417只"],["core","历史核心（当日涨停）"],["unmatched","待归类 "+d.unmatched_stocks+"只"],
+              ...groups.map(([name,o])=>["topic:"+name,name+" "+o.matched_limit_up+"只"])];
+ const buttons='<div class="topicControls">'+options.map(([id,label])=>'<button type="button" data-kind="'+esc(id)+'" class="'+(v.kind===id?"on":"")+'">'+esc(label)+'</button>').join("")+'</div>';
+ const industries=[...new Set(d.stocks.map(x=>x.industry).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN"));
+ const selectIndustry='<select id="lpIndustry"><option value="all">全部行业</option>'+industries.map(x=>'<option value="'+esc(x)+'" '+(v.industry===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select>';
+ const search='<div class="viewControls"><input id="lpSearch" placeholder="搜索股票代码/名称/行业/细分方向" value="'+esc(v.search)+'">'+
+ selectIndustry+'<select id="lpSort">'+[['time','首次封板时间↑'],['board','连板高度↓'],['amount','成交额↓'],['pct','涨幅↓'],['opens','开板次数↓'],['name','名称拼音排序']].map(([id,label])=>'<option value="'+id+'" '+(v.sort===id?"selected":"")+'>'+label+'</option>').join("")+'</select></div>';
+ let arr=d.stocks.filter(x=>{
+  if(v.kind==="core"&&!x.research_identity)return false;
+  if(v.kind==="unmatched"&&x.subtopics.length)return false;
+  if(v.kind.startsWith("topic:")&&!x.subtopics.includes(v.kind.slice(6)))return false;
+  if(v.industry!=="all"&&x.industry!==v.industry)return false;
+  const q=v.search.trim().toLowerCase();
+  return !q||[x.code,x.name,x.industry,x.research_identity,...x.subtopics].some(s=>String(s||"").toLowerCase().includes(q))
+ });
+ const nullLast=(a,b)=>a==null&&b==null?0:a==null?1:b==null?-1:0;
+ arr.sort((a,b)=>{
+  if(v.sort==="time")return (a.first_seal||"99:99:99").localeCompare(b.first_seal||"99:99:99")||a.code.localeCompare(b.code);
+  if(v.sort==="name")return a.name.localeCompare(b.name,"zh-CN");
+  const key={board:"consecutive_boards",amount:"turnover_yuan",pct:"pct",opens:"opened_count"}[v.sort];
+  const missing=nullLast(a[key],b[key]);return missing||(b[key]-a[key])||(a.first_seal||"").localeCompare(b.first_seal||"");
+ });
+ const lines=arr.slice(0,v.limit).map((x,i)=>[
+   f(i+1),
+   '<b>'+esc(x.name)+'</b><span class="stockIdentity">'+esc(x.research_identity||"")+'</span>',
+   esc(x.code),
+   esc(x.first_seal||"—"),
+   '<span class="stageTag">'+f(x.consecutive_boards)+'</span>',
+   f(x.opened_count),
+   '<span class="up">'+fmtPct(x.pct)+'</span>',
+   x.turnover_yuan==null?"—":f(x.turnover_yuan/1e8)+"亿",
+   esc(x.industry||"待补"),
+   x.subtopics.length?x.subtopics.map(esc).join("、"):'<span class="notice">尚未匹配</span>'
+ ]);
+ const note='<p class="smallnote">当前筛选命中 <b>'+f(arr.length)+'</b> 只；表中展示 <b>'+f(lines.length)+'</b> 只。'+
+ '代码、首封、连板、开板来自同一日已校验的东财涨停池；行业不是涨停原因。细分主题仅匹配来源已整理的股票，不能假定已经覆盖整个板块。<a href="https://quote.eastmoney.com/ztb/detail" target="_blank" rel="noopener">数据源</a></p>';
+ root.innerHTML=buttons+search+note+tbl(["序","股票","代码","首次封板","连板","开板","涨幅","成交额","行业","细分标签"],lines);
+ root.querySelectorAll("button[data-kind]").forEach(b=>b.onclick=()=>{v.kind=b.dataset.kind;v.search="";v.industry="all";showLimitPool()});
+ const input=$("lpSearch");
+ input.oninput=()=>{v.search=input.value;const idx=input.selectionStart;showLimitPool();const n=$("lpSearch");n.focus();n.setSelectionRange(idx,idx)};
+ $("lpSort").onchange=e=>{v.sort=e.target.value;showLimitPool()};
+ $("lpIndustry").onchange=e=>{v.industry=e.target.value;showLimitPool()};
+}
 
 let topicState={data:null,selected:"",search:"",sort:"time"};
 async function loadSubtopics(date){
