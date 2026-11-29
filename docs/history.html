@@ -54,13 +54,23 @@ function showStockDetail(x){
  const prefix=x.code.startsWith("6")?"sh":x.code.startsWith("8")||x.code.startsWith("4")?"bj":"sz";
  const url="https://quote.eastmoney.com/"+prefix+x.code+".html";
  target.innerHTML='<div class="stockDetail"><strong>'+esc(x.name)+' · '+esc(x.code)+'</strong><p>'+esc(x.research_identity||"未标记历史核心身份")+'</p>'+
- '<div class="stockDetailGrid">'+[['首次封板',x.first_seal||"未核验"],["连板",x.consecutive_boards||"未核验"],["开板次数",x.opened_count??"未核验"],["当日涨幅",fmtPct(x.pct)],["成交额",x.turnover_yuan==null?"未核验":f(x.turnover_yuan/1e8)+"亿元"],["行业",x.industry||"未核验"]].map(([k,v])=>'<div><span class="muted">'+esc(k)+'</span><div>'+esc(v)+'</div></div>').join("")+'</div>'+
- '<p><b>已标注细分：</b>'+esc(x.subtopics.join("、")||"尚未匹配细分来源")+'</p><p><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开外部K线行情</a></p>'+
+ '<div class="stockDetailGrid">'+[['首次封板',x.first_seal||"未核验"],["连板",x.consecutive_boards||"未核验"],["开板次数",x.opened_count??"未核验"],["当日涨幅",fmtPct(x.pct)],["成交额",x.turnover_yuan==null?"未核验":f(x.turnover_yuan/1e8)+"亿元"],["11月27日东财行业",x.industry||"未核验"]].map(([k,v])=>'<div><span class="muted">'+esc(k)+'</span><div>'+esc(v)+'</div></div>').join("")+'</div>'+
+ '<p><b>11月27日细分样本：</b>'+esc(x.subtopics.join("、")||"未匹配到题材雷达历史样本")+'</p><div id="currentConcepts" class="smallnote">正在读取东方财富当前概念快照…</div><p><a href="'+url+'" target="_blank" rel="noopener noreferrer">打开外部K线行情</a></p>'+
  (coreBarsState.data?.stocks?.[x.code]?'<button class="detailButton" id="switchCoreChart" type="button">查看本站该股K线与五股对比</button>':'<p class="smallnote">本站暂无该股票的已核验多日K线；外部行情用于人工核对，不补画虚构走势。</p>')+
  '</div>';
  if($("switchCoreChart"))$("switchCoreChart").onclick=()=>{
     coreBarsState.active=x.code;showCoreBars();$("coreBars")?.scrollIntoView({behavior:"smooth",block:"start"});
  };
+ const conceptBox=$("currentConcepts");
+ if(conceptBox){
+  const secid=(x.code.startsWith("6")||x.code.startsWith("9")?"1.":"0.")+x.code;
+  fetch("https://push2.eastmoney.com/api/qt/stock/get?secid="+secid+"&fields=f57,f58,f127,f128,f129",{cache:"no-store"})
+   .then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
+   .then(j=>{if(j.rc!==0||!j.data)throw Error("接口未返回有效数据");
+    const z=j.data, concepts=String(z.f129||"").split(",").filter(Boolean);
+    conceptBox.innerHTML="<b>东方财富当前概念快照（查询时）</b>："+(concepts.length?concepts.map(esc).join("、"):"接口未提供概念标签")+"<br><span class='muted'>当前快照只作线索，不回填为2026-11-27历史题材。行业："+esc(z.f127||"未提供")+"；地区："+esc(z.f128||"未提供")+"。</span>";
+   }).catch(e=>{conceptBox.textContent="当前概念查询失败："+e.message+"；历史细分样本仍按上方来源显示。"});
+ }
  target.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 let coreBarsState={data:null,active:"002242",selected:["002242","603278","002708","002148","600715"]};
@@ -134,14 +144,14 @@ async function loadLimitPool(day){
     throw Error("历史涨停股票池日期/总数校验未通过");
   }
   lpState={data:d,kind:"all",search:"",sort:"time",industry:"all",limit:500};
-  info.innerHTML="<b>日期 "+esc(d.trade_date)+" · 完整涨停股票 "+f(d.verified_count)+"只</b>｜其中 <b>"+f(d.matched_stocks)+"只</b>有细分标签，<b>"+f(d.unmatched_stocks)+"只</b>暂未匹配细分主题。<span class='notice'>未匹配≠没有题材；不等于上一栏的12类题材统计。</span>";
+  info.innerHTML="<b>日期 "+esc(d.trade_date)+" · 完整涨停股票 "+f(d.verified_count)+"只</b>｜<b>"+f(d.stocks.filter(x=>x.industry).length)+"只</b>有东财行业字段；<b>"+f(d.matched_stocks)+"只</b>匹配到题材雷达细分样本，另有<b>"+f(d.unmatched_stocks)+"只</b>没有这类历史细分样本。<span class='notice'>点击个股可查东方财富当前概念快照；当前概念不等于11月27日历史归因。</span>";
   showLimitPool();
  }catch(e){info.textContent="全量股池暂不可用："+e.message;root.innerHTML="";}
 }
 function showLimitPool(){
  const root=$("limitPoolExplorer"),v=lpState,d=v.data;if(!root||!d)return;
  const groups=Object.entries(d.topic_stats);
- const options=[["all","全部417只"],["core","历史核心（当日涨停）"],["unmatched","待归类 "+d.unmatched_stocks+"只"],
+ const options=[["all","全部417只"],["core","历史核心（当日涨停）"],["unmatched","待补历史细分样本 "+d.unmatched_stocks+"只"],
               ...groups.map(([name,o])=>["topic:"+name,name+" "+o.matched_limit_up+"只"])];
  const buttons='<div class="topicControls">'+options.map(([id,label])=>'<button type="button" data-kind="'+esc(id)+'" class="'+(v.kind===id?"on":"")+'">'+esc(label)+'</button>').join("")+'</div>';
  const industries=[...new Set(d.stocks.map(x=>x.industry).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN"));
@@ -173,12 +183,12 @@ function showLimitPool(){
    '<span class="up">'+fmtPct(x.pct)+'</span>',
    x.turnover_yuan==null?"—":f(x.turnover_yuan/1e8)+"亿",
    esc(x.industry||"待补"),
-   x.subtopics.length?x.subtopics.map(esc).join("、"):'<span class="notice">尚未匹配</span>',
+   x.subtopics.length?x.subtopics.map(esc).join("、"):'<span class="notice">无历史细分样本</span>',
    '<button class="detailButton" type="button" data-stock="'+esc(x.code)+'">个股</button>'
  ]);
  const note='<p class="smallnote">当前筛选命中 <b>'+f(arr.length)+'</b> 只；表中展示 <b>'+f(lines.length)+'</b> 只。'+
- '代码、首封、连板、开板来自同一日已校验的东财涨停池；行业不是涨停原因。细分主题仅匹配来源已整理的股票，不能假定已经覆盖整个板块。<a href="https://quote.eastmoney.com/ztb/detail" target="_blank" rel="noopener">数据源</a></p>';
- root.innerHTML=buttons+search+note+tbl(["序","股票","代码","首次封板","连板","开板","涨幅","成交额","行业","细分标签"],lines);
+ '代码、首封、连板、开板、行业来自东财11月27日涨停池；行业不代表涨停原因。历史细分标签只覆盖题材雷达已整理样本。点击个股可按需查询东财当前概念，作为线索而非历史结论。<a href="https://quote.eastmoney.com/ztb/detail" target="_blank" rel="noopener">数据源</a></p>';
+ root.innerHTML=buttons+search+note+tbl(["序","股票","代码","首次封板","连板","开板","涨幅","成交额","行业（11/27东财）","细分标签（历史样本）"],lines);
  root.querySelectorAll("button[data-stock]").forEach(b=>b.onclick=()=>{const stock=d.stocks.find(x=>x.code===b.dataset.stock);if(stock)showStockDetail(stock)});
  root.querySelectorAll("button[data-kind]").forEach(b=>b.onclick=()=>{v.kind=b.dataset.kind;v.search="";v.industry="all";showLimitPool()});
  const input=$("lpSearch");
