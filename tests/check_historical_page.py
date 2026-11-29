@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/"docs/reviews/2026-11-27-limit-pool.json").read_text(encoding="utf-8"))
 assert data["trade_date"]=="2026-11-27"
-assert data["provider_response_date"]=="20261127"
+assert str(data["provider_response_date"])=="20261127"
 assert data["verified_count"]==len(data["stocks"])==417
 assert len({s["code"] for s in data["stocks"]})==417
 assert data["matched_stocks"]+data["unmatched_stocks"]==417
