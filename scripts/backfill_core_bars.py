@@ -19,7 +19,8 @@ def main():
     failed={}
     for code,name in CODES.items():
         try:
-            df=ak.stock_zh_a_hist(symbol=code,period="daily",start_date="20261119",end_date="20261127",adjust="qfq")
+            fn=getattr(ak,"stock_zh_a_hist_em",None) or getattr(ak,"stock_zh_a_hist")
+            df=fn(symbol=code,period="daily",start_date="20261119",end_date="20261127",adjust="qfq")
             if df is None or df.empty:raise ValueError("No rows")
             required=["日期","开盘","最高","最低","收盘"]
             if not set(required).issubset(df.columns):raise ValueError("Missing columns")
