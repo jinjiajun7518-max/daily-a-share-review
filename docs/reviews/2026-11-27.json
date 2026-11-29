@@ -77,7 +77,8 @@
     "题材的人工独占分类与平台多标签概念划分不同，不可混算。",
     "当日首次封板时间分布来自第三方人工归集，尚未全量逐股重算。",
     "九阳、大业、光洋、北纬、文投的6日同口径累计涨幅及最大回撤未计算完成，周期角色是研究标签。",
-    "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。"
+    "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。",
+    "分时封板的统计分布尚未获得可靠逐股时间戳，暂不展示疑似午后占比。"
   ],
   "sources": [
     {
@@ -104,68 +105,38 @@
       {
         "date": "2026-11-20",
         "label": "退潮低点",
-        "up": 282,
-        "down": 5083,
         "limits": 28,
-        "broken": 7,
-        "fallLimits": 65,
-        "turnoverWanYi": 1.42,
-        "prevLimitAvg": -3.4
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       },
       {
         "date": "2026-11-23",
         "label": "机器人修复高潮",
-        "up": 4562,
-        "down": 700,
         "limits": 146,
-        "broken": 24,
-        "fallLimits": 3,
-        "turnoverWanYi": 1.55,
-        "prevLimitAvg": 7.69
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       },
       {
         "date": "2026-11-24",
         "label": "高潮次日强分歧",
-        "up": 1853,
-        "down": 3420,
         "limits": 55,
-        "broken": 68,
-        "fallLimits": 3,
-        "turnoverWanYi": 1.65,
-        "prevLimitAvg": 4.2
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       },
       {
         "date": "2026-11-25",
         "label": "再度退潮",
-        "up": 500,
-        "down": 4826,
         "limits": 51,
-        "broken": 30,
-        "fallLimits": 49,
-        "turnoverWanYi": 1.38,
-        "prevLimitAvg": -1.37
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       },
       {
         "date": "2026-11-26",
         "label": "弱修复与筑底待证",
-        "up": 1720,
-        "down": 3503,
         "limits": 65,
-        "broken": 29,
-        "fallLimits": 8,
-        "turnoverWanYi": 1.32,
-        "prevLimitAvg": 3.22
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       },
       {
         "date": "2026-11-27",
         "label": "政策预期下的普涨扩散",
-        "up": 5204,
-        "down": 170,
         "limits": 417,
-        "broken": 42,
-        "fallLimits": 1,
-        "turnoverWanYi": 2,
-        "prevLimitAvg": 5.8
+        "source": "Agu当日涨停复盘；其他广度/成交指标尚待复核"
       }
     ],
     "allSources": [
@@ -220,8 +191,8 @@
         }
       ],
       "priorLimit": 65,
-      "oneToTwoNumerator": 22,
-      "oneToTwoDenominator": 51,
+      "oneToTwoNumerator": null,
+      "oneToTwoDenominator": null,
       "limitClosed": 417,
       "limitBroken": 42,
       "sources": [
@@ -229,13 +200,7 @@
         "https://agu-app.com/daily/topics/indicators"
       ]
     },
-    "sealingTiming": {
-      "before10": 45,
-      "other": 56,
-      "after13": 316,
-      "source": "韭研公社 11月27日人工复盘，按首次封板时间统计",
-      "note": "人工整理结果，尚未由逐股原始首次封板数据独立重算；其他时段为417扣减后的余数，并非独立时间戳覆盖核验。"
-    },
+    "sealingTiming": null,
     "thematicPartition": {
       "source": "韭研公社 人工划分的12类独占题材：不同于Agu多概念归类，严禁跨平台直接合计",
       "rows": [
@@ -296,8 +261,8 @@
         "code": "002242",
         "name": "九阳股份",
         "role": "跨周期情绪标尺",
-        "pct": 0.6,
-        "detail": "11月27日收涨0.60%，明显弱于创业板指数；说明高辨识度旧核心未随普涨同步加速，不能仅凭当天大涨断定它继续领涨。",
+        "pct": null,
+        "detail": "跨周期重要样本，11月27日准确收盘表现暂未以逐股日K核实，不用涨跌幅代替证据。",
         "sourceUrl": "https://www.dabanke.com/gupiao-002242.html"
       },
       {
@@ -330,13 +295,10 @@
       }
     ],
     "derived": {
-      "postNoonPct": 75.78,
-      "top4Pct": 80.58,
-      "firstBoardPct": 93.05,
-      "promotionOfYesterday": 44.62,
-      "limitMultipleVsPrevious": 6.42,
-      "turnoverGrowthApproxPct": 51.52,
-      "growthVsShanghaiPctPoint": 7.88
+      "firstBoardPct": 93.04556354916068,
+      "top4Pct": 80.57553956834532,
+      "limitMultipleVsPrevious": 6.415384615384616,
+      "sealRate": 90.84967320261438
     },
     "hypotheses": [
       {
@@ -349,7 +311,7 @@
       {
         "name": "H2 退潮后的极端修复",
         "status": "目前更符合",
-        "evidence": "11月20日极弱，23日修复，24—25日再退潮；27日涨停从65跃至417，午后集中首封。",
+        "evidence": "11月20日极弱，23日修复，24—25日再退潮；27日涨停从65跃至417，首板占比93%，广度急剧扩张。",
         "whyNot": "有些老核心不一定恢复，例如九阳27日只涨0.60%；需要检验修复是否具有持续性。",
         "next": "若次日广度骤缩、炸板提升、昨日首板普遍亏钱，更支持一次性修复而非新周期。"
       },
@@ -366,7 +328,9 @@
       "题材的人工独占分类与平台多标签概念划分不同，不可混算。",
       "当日首次封板时间分布来自第三方人工归集，尚未全量逐股重算。",
       "九阳、大业、光洋、北纬、文投的6日同口径累计涨幅及最大回撤未计算完成，周期角色是研究标签。",
-      "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。"
-    ]
+      "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。",
+      "分时封板的统计分布尚未获得可靠逐股时间戳，暂不展示疑似午后占比。"
+    ],
+    "referencesStatus": "Agu与韭研公社已通过公开搜索核对11月27日417涨停、42炸板、首板388/连板29、12类人工题材；部分旧版历史指数/广度字段及其他日期涨停数量尚需独立复核，以下分析仅将涨停数量视作待交叉检验的序列。"
   }
 }
