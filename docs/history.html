@@ -149,25 +149,20 @@ async function loadLimitPool(day){
  }catch(e){info.textContent="全量股池暂不可用："+e.message;root.innerHTML="";}
 }
 function limitPoolTimeline(rows,d){
- const W=980,H=410,L=64,R=28,T=26,B=48;
- const t0=9*60+25,t1=15*60;
- const maxBoard=Math.max(6,...rows.map(x=>Number(x.consecutive_boards)||1));
- const x=m=>L+(W-L-R)*(m-t0)/(t1-t0);
- const y=b=>H-B-(H-T-B)*(b-1)/Math.max(1,maxBoard-1);
- const tickTimes=[[565,"09:25"],[630,"10:30"],[690,"11:30"],[780,"13:00"],[840,"14:00"],[900,"15:00"]];
- const grid=[...Array.from({length:maxBoard},(_,i)=>i+1).map(b=>'<line x1="'+L+'" y1="'+y(b)+'" x2="'+(W-R)+'" y2="'+y(b)+'" stroke="#34465c"/><text x="'+(L-12)+'" y="'+(y(b)+4)+'" text-anchor="end" fill="#a9bdd0" font-size="12">'+b+'板</text>'),
- ...tickTimes.map(([m,l])=>'<line x1="'+x(m)+'" y1="'+T+'" x2="'+x(m)+'" y2="'+(H-B)+'" stroke="#26394f" stroke-dasharray="3 5"/><text x="'+x(m)+'" y="'+(H-15)+'" text-anchor="middle" fill="#a9bdd0" font-size="12">'+l+'</text>')].join("");
- const maxAmount=Math.max(1,...rows.map(s=>Number(s.turnover_yuan)||0));
- const points=rows.filter(s=>s.first_seal&&/^\d{2}:\d{2}:\d{2}$/.test(s.first_seal)).map(s=>{
-  const a=s.first_seal.split(":").map(Number),minute=a[0]*60+a[1]+a[2]/60;
-  const board=Number(s.consecutive_boards)||1,pct=Number(s.pct)||0;
-  const color=pct>25.5?"#c39bff":pct>15.5?"#58cbd0":"#ff8499";
-  const amount=Number(s.turnover_yuan)||0,rad=3.5+Math.sqrt(amount/maxAmount)*8;
-  const label=s.name+" "+s.code+"｜首封 "+s.first_seal+"｜"+board+"连板｜涨幅 "+pct+"%｜成交额 "+(amount/1e8).toFixed(2)+"亿元";
-  return '<circle class="vizPoint" data-code="'+esc(s.code)+'" cx="'+x(minute)+'" cy="'+y(Math.min(board,maxBoard))+'" r="'+rad.toFixed(1)+'" fill="'+color+'" fill-opacity=".78" stroke="#08131f" stroke-width="1"><title>'+esc(label)+'</title></circle>';
- }).join("");
- const times=rows.filter(s=>s.first_seal).length;
- return '<section class="mini" style="margin:12px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>417只封板时序图 · '+f(rows.length)+'只当前筛选</strong><span class="smallnote">横轴首次封板时间｜纵轴连板高度｜点大小成交额｜颜色为涨幅档</span></div><div class="scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="个股首次封板时间、连板高度、涨幅与成交额散点图" style="width:100%;min-width:720px;height:auto;margin-top:8px">'+grid+points+'</svg></div><div class="smallnote"><span style="color:#ff8499">●≤15.5%</span>　<span style="color:#58cbd0">●15.5%–25.5%</span>　<span style="color:#c39bff">●＞25.5%</span>　点开任一圆点可查看个股详情；读取到首封时间的'+f(times)+'只参与绘图。时序只描述封板发生时间，不单独证明涨停原因。</div></section>';
+ const bins=[
+  ["09:25–09:30 集合竞价",565,570],
+  ["09:30–10:00",570,600],
+  ["10:00–11:00",600,660],
+  ["11:00–13:00 午休前",660,780],
+  ["13:00–14:00",780,840],
+  ["14:00–15:00",840,901]
+ ];
+ const timed=rows.filter(s=>s.first_seal&&/^\d{2}:\d{2}:\d{2}$/.test(s.first_seal));
+ const counts=bins.map(([name,a,b])=>({name,count:timed.filter(s=>{const p=s.first_seal.split(":").map(Number),m=p[0]*60+p[1];return m>=a&&m<b}).length}));
+ const denom=Math.max(1,timed.length),max=Math.max(1,...counts.map(x=>x.count));
+ const rowsHtml=counts.map((x,i)=>'<div style="display:grid;grid-template-columns:minmax(125px,175px) 1fr 100px;align-items:center;gap:10px;margin:10px 0"><span>'+x.name+'</span><div style="height:15px;background:#0d1b2a;border-radius:9px;overflow:hidden"><div style="height:100%;width:'+(x.count/max*100).toFixed(1)+'%;background:'+(i>=4?"#55c5c5":"#6c93c4")+';border-radius:9px"></div></div><b style="text-align:right">'+x.count+'只　'+(x.count/denom*100).toFixed(1)+'%</b></div>').join("");
+ const pm=counts[4].count+counts[5].count,peak=counts.reduce((a,b)=>b.count>a.count?b:a,counts[0]);
+ return '<section class="mini" style="margin:12px 0;padding:16px"><strong style="font-size:18px">417只涨停股：首次封板集中在什么时候？</strong><p style="margin:7px 0 12px">午后13:00后首封 <b>'+pm+'只（'+(pm/denom*100).toFixed(1)+'%）</b>；最多的时段是 <b>'+peak.name+'，'+peak.count+'只</b>。当前筛选 '+rows.length+'只，其中 '+timed.length+'只有可用首封时间。</p>'+rowsHtml+'<div class="smallnote">读法：每条横条代表该时段首次封板的股票数；条越长，数量越多。统计使用东财11月27日涨停池首次封板时间，只说明时间分布，不等于题材归因。</div></section>';
 }
 function showLimitPool(){
  const root=$("limitPoolExplorer"),v=lpState,d=v.data;if(!root||!d)return;
