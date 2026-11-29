@@ -1,0 +1,36 @@
+name: 历史涨停池回补 · 2026-11-27
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/backfill_nov27.py'
+      - '.github/workflows/backfill-nov27.yml'
+permissions:
+  contents: write
+concurrency:
+  group: history-backfill-nov27
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'requests>=2.31,<3'
+      - name: Collect and validate exact dated complete pool
+        run: python scripts/backfill_nov27.py
+      - name: Persist verified results only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reviews/2026-11-27-limit-pool.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "data: verified Nov 27 complete 417-stock limit-up pool"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
