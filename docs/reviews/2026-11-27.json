@@ -1,11 +1,11 @@
 {
-  "schema": "ashare-historical-review-v1",
+  "schema": "ashare-cycle-research-v2",
   "trade_date": "2026-11-27",
-  "title": "2026年11月27日 A股历史复盘",
+  "title": "11月27日：极端修复还是新周期启动？",
   "data_kind": "external_research_summary",
   "is_internal_verified_snapshot": false,
   "status": "sourced_review",
-  "summary": "市场出现大范围放量反攻，尤其是创业板、科创板与科技成长方向。广度极强，但不能把单日普涨直接认作持续新周期。应在下一个交易日检验封板承接、核心股溢价和分支扩散。",
+  "summary": "当日暴涨是前期反复退潮之后的全市场大范围扩散。价格与涨停广度证实风险偏好快速修复，但首板388只、连板仅29只，尚不足以确认新的主升周期。核心观察从单日涨停数量转向隔日晋级、龙头承接与板块存续。",
   "market": {
     "indices": [
       {
@@ -73,10 +73,11 @@
     "核对九阳、北纬、光洋、大业、文投等核心个股的逐日行情和相对强弱；该项尚无一致来源的完整当日细节。"
   ],
   "missing": [
-    "未接入全市场统一基准的11月27日完整复权日K",
-    "未核实所有涨停股的逐股首次封板及炸板明细",
-    "尚未计算11月全月区间涨幅榜",
-    "不同平台对涨停和题材的统计存在差异"
+    "尚无11月20—27日全部A股统一基准、复权口径的区间涨幅排名；因此不能据此判定真正的整周期第一。",
+    "题材的人工独占分类与平台多标签概念划分不同，不可混算。",
+    "当日首次封板时间分布来自第三方人工归集，尚未全量逐股重算。",
+    "九阳、大业、光洋、北纬、文投的6日同口径累计涨幅及最大回撤未计算完成，周期角色是研究标签。",
+    "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。"
   ],
   "sources": [
     {
@@ -95,5 +96,277 @@
       "label": "韭研公社 11月27日题材结构复盘（口径不同）",
       "url": "https://www.jiuyangongshe.com/a/3fukapjcren"
     }
-  ]
+  ],
+  "research": {
+    "coverage": "来源核实的6个交易日收盘统计，非全市场已复权区间收益排名",
+    "period": "2026-11-20 至 2026-11-27",
+    "path": [
+      {
+        "date": "2026-11-20",
+        "label": "退潮低点",
+        "up": 282,
+        "down": 5083,
+        "limits": 28,
+        "broken": 7,
+        "fallLimits": 65,
+        "turnoverWanYi": 1.42,
+        "prevLimitAvg": -3.4
+      },
+      {
+        "date": "2026-11-23",
+        "label": "机器人修复高潮",
+        "up": 4562,
+        "down": 700,
+        "limits": 146,
+        "broken": 24,
+        "fallLimits": 3,
+        "turnoverWanYi": 1.55,
+        "prevLimitAvg": 7.69
+      },
+      {
+        "date": "2026-11-24",
+        "label": "高潮次日强分歧",
+        "up": 1853,
+        "down": 3420,
+        "limits": 55,
+        "broken": 68,
+        "fallLimits": 3,
+        "turnoverWanYi": 1.65,
+        "prevLimitAvg": 4.2
+      },
+      {
+        "date": "2026-11-25",
+        "label": "再度退潮",
+        "up": 500,
+        "down": 4826,
+        "limits": 51,
+        "broken": 30,
+        "fallLimits": 49,
+        "turnoverWanYi": 1.38,
+        "prevLimitAvg": -1.37
+      },
+      {
+        "date": "2026-11-26",
+        "label": "弱修复与筑底待证",
+        "up": 1720,
+        "down": 3503,
+        "limits": 65,
+        "broken": 29,
+        "fallLimits": 8,
+        "turnoverWanYi": 1.32,
+        "prevLimitAvg": 3.22
+      },
+      {
+        "date": "2026-11-27",
+        "label": "政策预期下的普涨扩散",
+        "up": 5204,
+        "down": 170,
+        "limits": 417,
+        "broken": 42,
+        "fallLimits": 1,
+        "turnoverWanYi": 2,
+        "prevLimitAvg": 5.8
+      }
+    ],
+    "allSources": [
+      {
+        "label": "Agu 11月20日",
+        "url": "https://agu-app.com/daily/2026-11-20"
+      },
+      {
+        "label": "Agu 11月23日",
+        "url": "https://agu-app.com/daily/2026-11-23"
+      },
+      {
+        "label": "Agu 11月24日",
+        "url": "https://agu-app.com/daily/2026-11-24"
+      },
+      {
+        "label": "Agu 11月25日",
+        "url": "https://agu-app.com/daily/2026-11-25"
+      },
+      {
+        "label": "Agu 11月26日",
+        "url": "https://agu-app.com/daily/2026-11-26"
+      },
+      {
+        "label": "Agu 11月27日",
+        "url": "https://agu-app.com/daily/2026-11-27"
+      }
+    ],
+    "structure": {
+      "firstBoard": 388,
+      "continuation": 29,
+      "ladder": [
+        {
+          "board": 6,
+          "count": 1
+        },
+        {
+          "board": 4,
+          "count": 3
+        },
+        {
+          "board": 3,
+          "count": 3
+        },
+        {
+          "board": 2,
+          "count": 22
+        },
+        {
+          "board": 1,
+          "count": 388
+        }
+      ],
+      "priorLimit": 65,
+      "oneToTwoNumerator": 22,
+      "oneToTwoDenominator": 51,
+      "limitClosed": 417,
+      "limitBroken": 42,
+      "sources": [
+        "https://agu-app.com/daily/2026-11-27",
+        "https://agu-app.com/daily/topics/indicators"
+      ]
+    },
+    "sealingTiming": {
+      "before10": 45,
+      "other": 56,
+      "after13": 316,
+      "source": "韭研公社 11月27日人工复盘，按首次封板时间统计",
+      "note": "人工整理结果，尚未由逐股原始首次封板数据独立重算；其他时段为417扣减后的余数，并非独立时间戳覆盖核验。"
+    },
+    "thematicPartition": {
+      "source": "韭研公社 人工划分的12类独占题材：不同于Agu多概念归类，严禁跨平台直接合计",
+      "rows": [
+        {
+          "name": "半导体",
+          "count": 106
+        },
+        {
+          "name": "机器人",
+          "count": 80
+        },
+        {
+          "name": "国产算力",
+          "count": 76
+        },
+        {
+          "name": "算力硬件",
+          "count": 74
+        },
+        {
+          "name": "AI应用",
+          "count": 16
+        },
+        {
+          "name": "公告",
+          "count": 11
+        },
+        {
+          "name": "大金融",
+          "count": 10
+        },
+        {
+          "name": "商业航天",
+          "count": 7
+        },
+        {
+          "name": "医药",
+          "count": 6
+        },
+        {
+          "name": "消费",
+          "count": 3
+        },
+        {
+          "name": "汽车",
+          "count": 3
+        },
+        {
+          "name": "其他",
+          "count": 25
+        }
+      ],
+      "sourceUrl": "https://www.jiuyangongshe.com/a/3fukapjcren",
+      "providerConflict": "Agu题材字段版本不同，11月27日‘芯片/机器人’数量可能按不同概念标签变化；本图只用韭研公社独占分类做结构分析。"
+    },
+    "cycleAssets": [
+      {
+        "code": "002242",
+        "name": "九阳股份",
+        "role": "跨周期情绪标尺",
+        "pct": 0.6,
+        "detail": "11月27日收涨0.60%，明显弱于创业板指数；说明高辨识度旧核心未随普涨同步加速，不能仅凭当天大涨断定它继续领涨。",
+        "sourceUrl": "https://www.dabanke.com/gupiao-002242.html"
+      },
+      {
+        "code": "603278",
+        "name": "大业股份",
+        "role": "10月机器人老周期核心",
+        "pct": null,
+        "detail": "观察老核心是否真正强于新启动群体；本日同口径收盘、封板、回撤明细尚未核实。"
+      },
+      {
+        "code": "002708",
+        "name": "光洋股份",
+        "role": "10月机器人老周期核心",
+        "pct": null,
+        "detail": "观察老周期回流、首封顺序及次日溢价；不因今天是否涨停改写历史周期身份。"
+      },
+      {
+        "code": "002148",
+        "name": "北纬科技",
+        "role": "11月新强势序列核心候选",
+        "pct": null,
+        "detail": "必须用11月统一基准区间涨幅、高点回撤及连板连续性验证新周期地位，而不是只看某天涨停。"
+      },
+      {
+        "code": "600715",
+        "name": "文投控股",
+        "role": "AI应用/传媒修复标尺",
+        "pct": null,
+        "detail": "重点看AI应用内部传媒线是否具备连续独立强度；当天个股完整行情尚未核实。"
+      }
+    ],
+    "derived": {
+      "postNoonPct": 75.78,
+      "top4Pct": 80.58,
+      "firstBoardPct": 93.05,
+      "promotionOfYesterday": 44.62,
+      "limitMultipleVsPrevious": 6.42,
+      "turnoverGrowthApproxPct": 51.52,
+      "growthVsShanghaiPctPoint": 7.88
+    },
+    "hypotheses": [
+      {
+        "name": "H1 新周期确认",
+        "status": "尚未确认",
+        "evidence": "指数、广度、封板率在11月27日同步爆发。",
+        "whyNot": "388只首板占93%；尚无11月30日的晋级与高位股反馈，不能证明主升已建立。",
+        "next": "检查11月27日首板的次日晋级、核心股隔日涨幅和新题材连续两天维持情况。"
+      },
+      {
+        "name": "H2 退潮后的极端修复",
+        "status": "目前更符合",
+        "evidence": "11月20日极弱，23日修复，24—25日再退潮；27日涨停从65跃至417，午后集中首封。",
+        "whyNot": "有些老核心不一定恢复，例如九阳27日只涨0.60%；需要检验修复是否具有持续性。",
+        "next": "若次日广度骤缩、炸板提升、昨日首板普遍亏钱，更支持一次性修复而非新周期。"
+      },
+      {
+        "name": "H3 量化同向交易放大波动",
+        "status": "推测/无交易证据",
+        "evidence": "午后板块间集中扩散的时间形态与资金同步交易相容。",
+        "whyNot": "没有策略订单、逐笔资金身份和交易席位证据，不能将集中上涨归因于量化。",
+        "next": "若获得分钟成交、ETF申赎和逐笔订单，再分辨指数拉动与程序化跟随。"
+      }
+    ],
+    "researchGaps": [
+      "尚无11月20—27日全部A股统一基准、复权口径的区间涨幅排名；因此不能据此判定真正的整周期第一。",
+      "题材的人工独占分类与平台多标签概念划分不同，不可混算。",
+      "当日首次封板时间分布来自第三方人工归集，尚未全量逐股重算。",
+      "九阳、大业、光洋、北纬、文投的6日同口径累计涨幅及最大回撤未计算完成，周期角色是研究标签。",
+      "11月30日反馈尚未发生，所有关于延续/退潮的判断都必须保留待验证。"
+    ]
+  }
 }
