@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>每日A股复盘 V5.5</title><style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;background:#09131f;color:#eef5ff}*{box-sizing:border-box}body{max-width:1200px;margin:auto;padding:28px 18px}.muted{color:#9cb0c9}.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}.panel{background:#122137;border:1px solid #263d58;border-radius:15px;padding:18px;margin:15px 0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.kpis>div{border:1px solid #28405c;background:#182c42;border-radius:12px;padding:13px}.val{font-size:25px;font-weight:700}.neg{color:#69d2c1}.pos{color:#ff758f}.pill{display:inline-block;border:1px solid #516b87;border-radius:20px;padding:5px 10px;font-size:12px}.warning{border-color:#7b5935;background:#27231e}.error{color:#ff9d96}button,select{background:#1d3955;border:1px solid #52718f;border-radius:8px;color:#fff;padding:9px 14px;cursor:pointer}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #2e435b}th{color:#adc4da} .scroll{overflow:auto}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}a{color:#81c4fa}.small{font-size:12px}
+</style></head><body><div class="hero"><div><h1>每日A股复盘 <span class="pill">V5.5 · 盘后自动化</span></h1><div class="muted">实时状态取自自动采集快照；不把历史快照冒充今日收盘。</div></div><button id="refresh">重新检查数据</button></div>
+<div class="panel" id="status"><b>正在读取收盘快照…</b></div>
+<div class="kpis" id="kpis"></div>
+<div class="panel"><h2>当日涨幅榜（有效日终快照）</h2><div class="scroll"><table><thead><tr><th>排名</th><th>股票</th><th>代码</th><th>涨幅</th><th>成交额</th></tr></thead><tbody id="gainers"><tr><td colspan="5">等待数据</td></tr></tbody></table></div></div>
+<div class="panel"><h2>真实涨停池</h2><div class="muted small">来自东方财富原始池，按回传交易日期校验；接口失效时置空。</div><details><summary id="poolcaption">展开查看个股</summary><div class="scroll"><table><thead><tr><th>股票</th><th>代码</th><th>连板</th><th>首次封板</th><th>开板次数</th></tr></thead><tbody id="pool"></tbody></table></div></details></div>
+<div class="panel warning"><h2>历史周期研究模块</h2><p>V5.4 的跨周期研究、月度涨幅榜和十年日K尚未接入在线数据链路。本站当前只提供经过校验的每日收盘快照。<b>单日排行不代表月榜，也不代表已补齐历史周期行情。</b></p><p class="muted small">后续历史数据统一复权、全量验收通过后再开放月榜，暂不伪造缺失月份。</p></div>
+<footer class="muted small">研究用途，不构成投资建议。<a href="https://github.com/jinjiajun7518-max/daily-a-share-review">查看代码与自动更新记录</a></footer>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n==null?"—":Number(n).toLocaleString('zh-CN');
+function shownow(){return new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});}
+async function load(){
+el('status').innerHTML='<b>正在读取最新快照…</b>';
+try{
+const r=await fetch('data/latest.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+const d=await r.json();
+if(!d.trade_date){el('status').innerHTML='<b class="error">尚未采集到有效的A股收盘快照</b><p class="muted">首次GitHub Actions成功执行后这里才会显示真实行情。</p>';el('kpis').innerHTML='';el('gainers').innerHTML='';return;}
+const cn=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+const fresh=cn===d.trade_date, complete=d.status==='complete';
+el('status').innerHTML='<b>'+(fresh?'交易日与今日一致':'历史快照｜不得视为今日行情')+'</b><p>数据所属交易日：<strong>'+d.trade_date+'</strong>　采集于：'+(d.collected_at_cn||'未知')+'</p><p>价格来源：'+(d.prices_source||'未知')+'；日期证据：'+(d.prices_date_evidence||'未知')+'；完整性：'+(complete?'池数据齐全':'部分缺失')+'</p>'+(fresh?'':'<p class="error">注意：当前日期与快照日期不一致。遇休市日可查看上一交易日，但不能解释为今天。</p>')+(d.pool_errors&&Object.keys(d.pool_errors).length?'<p class="error">接口缺口：'+Object.keys(d.pool_errors).join('、')+'</p>':'');
+const m=d.metrics||{},s=d.stats||{};
+const vals=[['上涨家数',s.up],['下跌家数',s.down],['涨停',m.closed],['炸板',m.broken],['跌停',m.down],['封板率',m.seal_rate==null?null:m.seal_rate+'%'],['覆盖股票',s.total],['成交额(亿元)',s.turnover_yuan==null?null:(s.turnover_yuan/1e8).toFixed(1)]];
+el('kpis').innerHTML=vals.map(([n,v])=>'<div><div class="muted">'+n+'</div><div class="val">'+fmt(v)+'</div></div>').join('');
+el('gainers').innerHTML=(d.top_gainers||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td class="pos">+'+fmt(x.pct)+'%</td><td>'+fmt((x.amount_yuan/1e8).toFixed(2))+'亿</td></tr>').join('')||'<tr><td colspan="5">缺少数据</td></tr>';
+const p=d.limit_pools?.closed;
+el('poolcaption').textContent='展开查看涨停名单（'+(p?p.length+'只':'来源暂不可用')+'）';
+el('pool').innerHTML=Array.isArray(p)?p.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+fmt(x.boards)+'</td><td>'+fmt(x.first_seal)+'</td><td>'+fmt(x.opens)+'</td></tr>').join(''):'<tr><td colspan="5">原始池暂不可用，未使用估算值</td></tr>';
+}catch(e){el('status').innerHTML='<b class="error">快照读取失败</b><p class="muted">'+esc(String(e))+'</p>';el('kpis').innerHTML='';}
+}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+el('refresh').onclick=load;load();
+</script></body></html>
